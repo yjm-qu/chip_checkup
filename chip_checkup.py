@@ -228,10 +228,9 @@ def score(meta, counts_list):
                 dist = CU.counts_to_dist(counts, 1, 0)
                 f = CU.fxeb_neill(dist, m_['p_exp'], 2)
             else:
-                cb = {int(k): v for k, v in m_['cbit'].items()}
-                c0 = [k for k, v in cb.items() if v == m_['edge'][0]][0]
-                c1 = [k for k, v in cb.items() if v == m_['edge'][1]][0]
-                dist = CU.counts_to_dist(counts, 2, c0, c1)
+                # build_probes 按 seq0 → c[0]、seq1 → c[1] 测量，物理落点不改变逻辑顺序。
+                # ideal_2q 以 seq0 为高位，counts_to_dist 的第一个位置参数指定低位。
+                dist = CU.counts_to_dist(counts, 2, cbit0=1, cbit1=0)
                 f = CU.fxeb_neill(dist, m_['p_exp'], 4)
             if f is not None:
                 key = ('1q', m_['q']) if m_['kind'] == '1q' else ('cz', tuple(m_['edge']))
